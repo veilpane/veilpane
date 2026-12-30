@@ -3,26 +3,78 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VeilPane — 100% Local Screen-Share Privacy Blur for Chrome</title>
-  <meta name="description" content="Free, ultra-lightweight Chrome extension to blur emails, prices, IBANs, cards, API keys, images, PDFs, or the entire tab during screen sharing. 100% local, zero servers.">
+  <meta name="google-site-verification" content="sGthc2YqNf1MwAbfcP0VCuJVhaivyKHjNuC3kGDrAME" />
+  <title>VeilPane — Blur Screen Share &amp; Hide Sensitive Data in Chrome (100% Local)</title>
+  <meta name="description" content="Free, 100% local Chrome extension to blur screen shares and hide sensitive data on Zoom, Google Meet, Microsoft Teams, Loom, Gmail, WhatsApp Web, and PDFs. Zero servers, zero tracking.">
+  <link rel="canonical" href="https://veilpane.github.io/veilpane/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="VeilPane — Blur Sensitive Data on Screen Share">
-  <meta property="og:description" content="100% local, free Manifest V3 Chrome extension. Auto-blur emails, prices, IBANs, cards, secrets, addresses, images, PDFs, or the entire tab with no flash on reload.">
+  <meta property="og:url" content="https://veilpane.github.io/veilpane/">
+  <meta property="og:title" content="VeilPane — Blur Screen Share &amp; Hide Sensitive Data (100% Local)">
+  <meta property="og:description" content="Free Manifest V3 Chrome extension. Auto-blur emails, prices, IBANs, bank cards, API keys, images, PDFs, or the entire tab with zero flash on reload.">
+  <meta property="og:image" content="https://veilpane.github.io/veilpane/img/og-veilpane.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VeilPane — Blur Screen Share &amp; Hide Sensitive Data">
+  <meta name="twitter:description" content="100% local Chrome privacy shield for Zoom, Google Meet, Teams, Loom, Gmail, WhatsApp Web, and Chrome PDFs.">
+  <meta name="twitter:image" content="https://veilpane.github.io/veilpane/img/og-veilpane.png">
   <meta name="theme-color" content="#0d0f12">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "VeilPane",
-    "applicationCategory": "BrowserApplication",
-    "operatingSystem": "Chrome",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "EUR"
-    },
-    "description": "100% local screen-share privacy shield for Google Chrome. Blur emails, prices, phones, IBANs, cards, API keys, addresses, images, PDFs, or the entire tab.",
-    "url": "https://chromewebstore.google.com/detail/egelkghcgjbgjmclphhlkofkmgpbfnch"
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "VeilPane — Blur Screen Share & Hide Sensitive Data",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome, Chromium, Brave, Arc",
+        "softwareVersion": "1.1.2",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        "description": "100% local Chrome extension to blur sensitive data during screen sharing on Zoom, Google Meet, Microsoft Teams, and Loom. Auto-blurs emails, prices, phones, IBANs, cards, API keys, addresses, images, PDFs, or the entire tab.",
+        "url": "https://veilpane.github.io/veilpane/",
+        "downloadUrl": "https://chromewebstore.google.com/detail/egelkghcgjbgjmclphhlkofkmgpbfnch",
+        "screenshot": "https://veilpane.github.io/veilpane/img/screenshot-autoblur.png"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does VeilPane send my page content or sensitive data to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. VeilPane runs 100% locally inside your browser using Manifest V3 with zero external servers, zero analytics, and zero accounts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can VeilPane blur sensitive areas inside Chrome's native PDF viewer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Use Draw Box Mode to drag custom frosted blur or fully solid opaque masks directly over native Chrome PDFs, charts, or images."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will sensitive data flash on screen when I reload a page (F5)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. When you enable Keep protected on reload for a site, VeilPane activates before the page paints so hidden items never flash during F5 refresh."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does VeilPane ask for permission to read all websites when installed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. VeilPane uses least-privilege permissions (activeTab, scripting, storage) and only requests access to a single domain if you explicitly enable reload protection for that site."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
   <style>
@@ -55,7 +107,7 @@
       min-height: 100vh;
     }
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 24px 20px 64px;
     }
@@ -65,7 +117,7 @@
       align-items: center;
       padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 56px;
+      margin-bottom: 48px;
     }
     .brand {
       display: flex;
@@ -111,8 +163,8 @@
     }
     .hero {
       text-align: center;
-      max-width: 700px;
-      margin: 0 auto 52px;
+      max-width: 740px;
+      margin: 0 auto 44px;
     }
     .pill {
       display: inline-block;
@@ -125,7 +177,7 @@
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     h1 {
       font-size: clamp(30px, 5vw, 48px);
@@ -137,7 +189,7 @@
     .subtitle {
       color: var(--muted);
       font-size: clamp(15.5px, 1.9vw, 18px);
-      margin: 0 0 30px;
+      margin: 0 0 28px;
     }
     .cta-row {
       display: flex;
@@ -172,6 +224,35 @@
     .btn-secondary:hover {
       background: var(--btn-secondary-hover);
     }
+    .section-heading {
+      font-size: 20px;
+      margin: 0 0 16px;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+    .showcase {
+      margin: 0 auto 48px;
+    }
+    .showcase-main {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      margin-bottom: 14px;
+    }
+    .showcase-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .showcase-pair img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -184,13 +265,53 @@
       border-radius: 10px;
       padding: 20px 22px;
     }
-    .card h2 {
+    .card h2, .card h3 {
       font-size: 15.5px;
       margin: 0 0 8px;
       color: var(--text);
     }
     .card p {
       margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .use-cases {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 26px;
+      margin-bottom: 42px;
+    }
+    .use-cases ul {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .use-cases li {
+      margin-bottom: 8px;
+    }
+    .use-cases strong {
+      color: var(--text);
+    }
+    .faq {
+      margin-bottom: 42px;
+    }
+    .faq details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+    .faq summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+    .faq p {
+      margin: 10px 0 0;
       color: var(--muted);
       font-size: 14px;
     }
@@ -251,15 +372,26 @@
         <span class="pill">100% Local · Free · Manifest V3</span>
         <h1>Blur sensitive data before you share your screen.</h1>
         <p class="subtitle">
-          Hide emails, prices (€ / $ / £ / R$ / CHF), phones, IBANs, bank cards, API keys, addresses, images, PDFs, or the entire tab instantly. No servers. No accounts. No tracking.
+          Hide emails, prices (€ / $ / £ / R$ / CHF), phones, IBANs, bank cards, API keys, addresses, images, PDFs, or the entire tab during Zoom, Google Meet, Microsoft Teams, and Loom sessions. No servers. No accounts. No tracking.
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/egelkghcgjbgjmclphhlkofkmgpbfnch" target="_blank" rel="noopener">
             Add to Chrome — Free
           </a>
+          <a class="btn btn-secondary" href="https://github.com/veilpane/veilpane/issues" target="_blank" rel="noopener">
+            Feedback &amp; Issues
+          </a>
           <a class="btn btn-secondary" href="privacy-policy.html">
             Privacy Policy
           </a>
+        </div>
+      </section>
+
+      <section class="showcase" aria-label="Product screenshots">
+        <img class="showcase-main" src="img/screenshot-autoblur.png" width="1280" height="800" alt="VeilPane Chrome extension auto-blurring emails, revenue figures, IBANs, and API keys on a billing dashboard">
+        <div class="showcase-pair">
+          <img src="img/screenshot-panic.png" width="1280" height="800" loading="lazy" alt="VeilPane instant Panic Mode Alt+Shift+X hiding an entire browser tab with masked tab title">
+          <img src="img/screenshot-pdf.png" width="1280" height="800" loading="lazy" alt="VeilPane Draw Box mode placing frosted blur and solid opaque masks over Chrome native PDF viewer">
         </div>
       </section>
 
@@ -286,8 +418,38 @@
         </article>
         <article class="card">
           <h2>6 Native Languages</h2>
-          <p>Available in English, Spanish, Portuguese (BR), French, German, and Italian. Compact matte dark UI (~67 KB) with zero external dependencies.</p>
+          <p>Available in English, Spanish, Portuguese (BR), French, German, and Italian. Compact matte dark UI (~68 KB) with zero external dependencies.</p>
         </article>
+      </section>
+
+      <section class="use-cases">
+        <h2 class="section-heading">Built for real screen-sharing workflows</h2>
+        <ul>
+          <li><strong>Sales demos &amp; client calls (Zoom, Google Meet, Microsoft Teams):</strong> hide customer emails, revenue metrics, invoices, and Stripe/CRM balances before sharing your browser.</li>
+          <li><strong>Tutorials, Loom videos &amp; OBS recordings:</strong> mask API keys, JWT secrets, personal inbox subjects, and browser tab titles automatically.</li>
+          <li><strong>Gmail, WhatsApp Web, Slack &amp; LinkedIn:</strong> blur avatars, media, and custom private names across every tab in one click.</li>
+          <li><strong>Bank statements &amp; native Chrome PDFs:</strong> draw persistent frosted or fully solid redaction boxes directly over PDF documents.</li>
+        </ul>
+      </section>
+
+      <section class="faq">
+        <h2 class="section-heading">Frequently Asked Questions</h2>
+        <details>
+          <summary>Does VeilPane send my page content or sensitive data to any server?</summary>
+          <p>No. All detection, blurring, custom keywords, and per-domain preferences run 100% locally in your browser via Manifest V3. There are no servers, no trackers, and no accounts.</p>
+        </details>
+        <details>
+          <summary>Can I blur parts of a PDF opened in Chrome?</summary>
+          <p>Yes. Chrome restricts text scripts inside native PDFs, so VeilPane includes a dedicated Draw Box Mode that lets you drag blur or fully Solid opaque boxes over any area of a PDF or image.</p>
+        </details>
+        <details>
+          <summary>What happens if I refresh the page (F5) during a call?</summary>
+          <p>If you turn on "Keep protected on reload" for that website, VeilPane applies a pre-veil before the page paints so hidden emails, numbers, or boxes never flash on screen.</p>
+        </details>
+        <details>
+          <summary>Why doesn't VeilPane ask to read all websites on install?</summary>
+          <p>VeilPane follows least-privilege security: it uses only activeTab, scripting, and storage by default, and requests access to a single domain only when you explicitly turn on reload persistence for that site.</p>
+        </details>
       </section>
 
       <section class="privacy-box">
@@ -304,15 +466,26 @@
         <span class="pill">100 % Local · Gratis · Manifest V3</span>
         <h1>Difumina datos sensibles antes de compartir pantalla.</h1>
         <p class="subtitle">
-          Oculta correos, precios (€ / $ / £ / R$ / CHF), teléfonos, IBAN, tarjetas, claves API, direcciones, imágenes, PDFs o toda la pestaña al instante. Sin servidores, sin cuentas y sin rastreo.
+          Oculta correos, precios (€ / $ / £ / R$ / CHF), teléfonos, IBAN, tarjetas, claves API, direcciones, imágenes, PDFs o toda la pestaña en Zoom, Google Meet, Microsoft Teams y Loom. Sin servidores, sin cuentas y sin rastreo.
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/egelkghcgjbgjmclphhlkofkmgpbfnch" target="_blank" rel="noopener">
             Añadir a Chrome — Gratis
           </a>
+          <a class="btn btn-secondary" href="https://github.com/veilpane/veilpane/issues" target="_blank" rel="noopener">
+            Sugerencias y soporte
+          </a>
           <a class="btn btn-secondary" href="privacy-policy.html">
             Política de privacidad
           </a>
+        </div>
+      </section>
+
+      <section class="showcase" aria-label="Capturas de pantalla">
+        <img class="showcase-main" src="img/screenshot-autoblur.png" width="1280" height="800" alt="Extensión VeilPane difuminando automáticamente correos, importes, IBAN y claves API en un panel web">
+        <div class="showcase-pair">
+          <img src="img/screenshot-panic.png" width="1280" height="800" loading="lazy" alt="Modo Pánico Alt+Shift+X de VeilPane ocultando toda la pestaña y el título del navegador">
+          <img src="img/screenshot-pdf.png" width="1280" height="800" loading="lazy" alt="Modo Dibujar Caja de VeilPane colocando zonas difuminadas y opacas sobre un visor PDF de Chrome">
         </div>
       </section>
 
@@ -339,8 +512,38 @@
         </article>
         <article class="card">
           <h2>6 idiomas nativos</h2>
-          <p>Disponible en español, inglés, portugués (BR), francés, alemán e italiano. Interfaz oscura compacta (~67 KB) y sin dependencias externas.</p>
+          <p>Disponible en español, inglés, portugués (BR), francés, alemán e italiano. Interfaz oscura compacta (~68 KB) y sin dependencias externas.</p>
         </article>
+      </section>
+
+      <section class="use-cases">
+        <h2 class="section-heading">Pensada para compartir pantalla sin sustos</h2>
+        <ul>
+          <li><strong>Videollamadas y demos (Zoom, Google Meet, Microsoft Teams):</strong> oculta correos de clientes, ingresos, facturas y saldos antes de enseñar tu navegador.</li>
+          <li><strong>Tutoriales, grabaciones en Loom u OBS y capturas:</strong> tapa claves API, tokens JWT, asuntos privados y títulos de pestaña automáticamente.</li>
+          <li><strong>Gmail, WhatsApp Web, Slack y LinkedIn:</strong> difumina avatares, fotos y nombres propios en cualquier web con un clic.</li>
+          <li><strong>Extractos bancarios y PDFs nativos de Chrome:</strong> dibuja cajas difuminadas o totalmente opacas directamente sobre documentos PDF.</li>
+        </ul>
+      </section>
+
+      <section class="faq">
+        <h2 class="section-heading">Preguntas frecuentes</h2>
+        <details>
+          <summary>¿VeilPane envía el contenido de mis páginas a algún servidor?</summary>
+          <p>No. Toda la detección, el difuminado, tus palabras personalizadas y las reglas por dominio funcionan 100 % en local dentro de tu navegador (Manifest V3). Sin servidores, sin rastreo y sin cuentas.</p>
+        </details>
+        <details>
+          <summary>¿Sirve para tapar zonas de un PDF abierto en Chrome?</summary>
+          <p>Sí. Como Chrome bloquea la edición de texto dentro de PDFs nativos, VeilPane incluye el modo Dibujar Caja para arrastrar zonas borrosas u opacas (Sólido) sobre cualquier PDF o imagen.</p>
+        </details>
+        <details>
+          <summary>¿Qué pasa si pulso F5 o recargo la página durante una reunión?</summary>
+          <p>Si activas «Mantener protegido al recargar» en esa web, VeilPane aplica un velo previo antes de pintar la página para que ningún dato aparezca ni un milisegundo al recargar.</p>
+        </details>
+        <details>
+          <summary>¿Por qué no pide acceso a todas mis webs al instalarse?</summary>
+          <p>Por privacidad desde el diseño: usa permisos mínimos (activeTab, scripting y storage) y solo solicita acceso a un dominio concreto si tú activas la protección persistente en ese sitio.</p>
+        </details>
       </section>
 
       <section class="privacy-box">
@@ -352,9 +555,10 @@
     </main>
 
     <footer>
-      <span>VeilPane · Chrome Extension</span>
+      <span>VeilPane · Chrome Extension · <a href="mailto:contact.veilpane@gmail.com">contact.veilpane@gmail.com</a></span>
       <span>
         <a href="privacy-policy.html">Privacy Policy</a> ·
+        <a href="https://github.com/veilpane/veilpane/issues" target="_blank" rel="noopener">Support</a> ·
         <a href="https://chromewebstore.google.com/detail/egelkghcgjbgjmclphhlkofkmgpbfnch" target="_blank" rel="noopener">Chrome Web Store</a>
       </span>
     </footer>

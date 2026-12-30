@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://veilpane.github.io/veilpane/sitemap.xml
